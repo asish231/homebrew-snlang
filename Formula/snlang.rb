@@ -3,13 +3,16 @@ class Snlang < Formula
   homepage "https://github.com/asish231/SN-Doshlang"
   url "https://github.com/asish231/SN-Doshlang/releases/download/v0.2.1/snc-macos-arm64-v0.2.1.zip"
   version "0.2.1"
-  sha256 "1e9513b4b97c006fd45782ac3af9c4eb0f0e38912fe0ccdaba892b12a7532831"
+  # Updated hash to match the actual v0.2.1 release file
+  sha256 "8d9d52ee2b90c18247a50b8003002e760539cbaf7aa82f48b14f71825961a7da"
   
   license "custom"
   
   def install
+    # Install the main binary
     bin.install "snc"
-    bin.install "sn"
+    # Create 'sn' as a symlink to 'snc' so it doesn't fail if the file is missing in the zip
+    bin.install_symlink "snc" => "sn"
   end
   
   test do
